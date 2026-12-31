@@ -2,6 +2,10 @@
 
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache%202.0-blue)](LICENSE)
 [![CI](https://github.com/apkuznetsov/haulmont-test-task/actions/workflows/ci.yml/badge.svg)](https://github.com/apkuznetsov/haulmont-test-task/actions/workflows/ci.yml)
+![Java 17](https://img.shields.io/badge/Java-17-orange)
+![Vaadin 24.8](https://img.shields.io/badge/Vaadin-24.8-green)
+![HSQLDB 2.7](https://img.shields.io/badge/HSQLDB-2.7-red)
+![Jetty 12](https://img.shields.io/badge/Jetty-12-blue)
 
 🌐 **English** · [Русский](README-ru.md)
 
