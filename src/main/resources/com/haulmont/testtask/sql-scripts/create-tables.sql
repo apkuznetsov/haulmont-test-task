@@ -1,4 +1,4 @@
-﻿CREATE TABLE doctor (
+CREATE TABLE doctor (
   id BIGINT NOT NULL IDENTITY,
   forename VARCHAR(50) NOT NULL,
   patronymic VARCHAR(50) NOT NULL,
