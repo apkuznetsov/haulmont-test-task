@@ -25,3 +25,20 @@ hs_err_pid*
 .idea/libraries/
 .idea/uiDesigner.xml
 target/
+
+# IDE and local tools
+*.iml
+.idea/
+
+# HSQLDB runtime lock (recreated on start)
+testdb.lck
+testdb.log
+
+# Vaadin/frontend build output
+node_modules/
+frontend/generated/
+src/main/frontend/generated/
+types.d.ts
+vite.generated.ts
+# precompiled production bundle (rebuild with: mvn -Pproduction package)
+src/main/bundles/

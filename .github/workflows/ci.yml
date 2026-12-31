@@ -1,0 +1,72 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        java: [17, 21]
+    name: build and test (JDK ${{ matrix.java }})
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Set up JDK ${{ matrix.java }}
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: ${{ matrix.java }}
+          cache: maven
+
+      - name: Verify
+        run: ./mvnw -B -ntp clean verify | tee /tmp/build.log
+
+      - name: Test count gate
+        run: MIN_TESTS=23 bash scripts/check-tests.sh /tmp/build.log
+
+      - name: Style gate
+        run: bash scripts/check-style.sh
+
+  smoke:
+    needs: build
+    runs-on: ubuntu-latest
+    name: smoke (JDK 17)
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 17
+          cache: maven
+
+      - name: Smoke matrix
+        run: MIN_TESTS=23 bash scripts/smoke.sh
+
+  production:
+    needs: build
+    runs-on: ubuntu-latest
+    name: production bundle (JDK 17)
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 17
+          cache: maven
+
+      # Vaadin's build-frontend uses the runner's node/npm (verified locally: -Pproduction
+      # package succeeds without a setup-node step); the WAR must carry the compiled bundle.
+      - name: Package with compiled frontend
+        run: ./mvnw -B -ntp -Pproduction clean package -DskipTests
+
+      - name: WAR contains the production bundle
+        run: unzip -l target/test-task-1.0.war | grep -q "META-INF/VAADIN/webapp/VAADIN/build/"

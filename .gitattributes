@@ -1,0 +1,12 @@
+* text=auto eol=lf
+
+# HSQLDB script files are engine-managed: no normalization
+testdb.* -text
+*.lck -text
+*.jar binary
+*.war binary
+*.class binary
+*.png binary
+*.sh text eol=lf
+*.bat text eol=crlf
+*.cmd text eol=crlf

@@ -1,4 +1,4 @@
-﻿insert into doctor_specialization (name)
+insert into doctor_specialization (name)
 values ('акушер-гинеколог');
 
 insert into doctor_specialization (name)
