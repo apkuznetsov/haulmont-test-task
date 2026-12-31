@@ -6,6 +6,7 @@ testdb.* -text
 *.jar binary
 *.war binary
 *.class binary
+*.png binary
 *.sh text eol=lf
 *.bat text eol=crlf
 *.cmd text eol=crlf

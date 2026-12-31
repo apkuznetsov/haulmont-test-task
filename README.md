@@ -11,6 +11,27 @@ This is an implementation of the Haulmont test assignment — the original 2020 
 verbatim in [README-ru.md](README-ru.md) — modernized onto a current stack:
 **Java 17, Vaadin Flow 24.8, Jakarta Servlet 6, HSQLDB 2.7, Jetty 12 (ee10)**.
 
+<table>
+  <tr>
+    <td><img src="docs/screenshots/patients.png" alt="Patients screen: CRUD grid with surname search" width="420"/></td>
+    <td><img src="docs/screenshots/prescriptions.png" alt="Prescriptions screen: filters by description, patient and priority" width="420"/></td>
+  </tr>
+  <tr>
+    <td><em>Patients — grid, live search, add / edit / delete</em></td>
+    <td><em>Prescriptions — filter bar: description, patient, priority</em></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/statistics.png" alt="Statistics screen: prescriptions per doctor, zeros included" width="420"/></td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><em>Statistics — prescriptions per doctor, doctors with zero included</em></td>
+    <td></td>
+  </tr>
+</table>
+
+Screenshots taken from this build running against the bundled fictional seed data.
+
 ## What is this
 
 | Route | Screen | Required rights |
