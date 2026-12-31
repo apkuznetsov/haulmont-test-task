@@ -15,7 +15,7 @@ MVN="${MVN:-./mvnw}"
 PORT="${PORT:-8080}"
 BASE="http://localhost:${PORT}"
 LOG="${LOG:-/tmp/haulmont-smoke-jetty.log}"
-MIN_TESTS="${MIN_TESTS:-19}"
+MIN_TESTS="${MIN_TESTS:-23}"
 HSQDB="${HSQDB:-}"
 if [[ -z "$HSQDB" ]]; then
   HSQDB=$(ls "$HOME"/.m2/repository/org/hsqldb/hsqldb/2.7.*/hsqldb-2.7.*.jar 2>/dev/null | grep -v sources | head -1 || true)

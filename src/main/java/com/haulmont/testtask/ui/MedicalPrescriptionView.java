@@ -40,13 +40,13 @@ public class MedicalPrescriptionView extends AbstractListView<MedicalPrescriptio
     private Map<Long, String> doctorNames = new HashMap<>();
 
     public MedicalPrescriptionView() {
-        super("Prescriptions");
+        super(I18n.tr("nav.prescriptions"));
 
         patientFilter.setItemLabelGenerator(p -> p.getSurname() + " " + p.getForename());
-        patientFilter.setPlaceholder("Any patient");
+        patientFilter.setPlaceholder(I18n.tr("filter.anyPatient"));
         patientFilter.setClearButtonVisible(true);
-        priorityFilter.setItemLabelGenerator(PrescriptionPriority::getLabel);
-        priorityFilter.setPlaceholder("Any priority");
+        priorityFilter.setItemLabelGenerator(PrescriptionDialog::label);
+        priorityFilter.setPlaceholder(I18n.tr("filter.anyPriority"));
         priorityFilter.setClearButtonVisible(true);
         patientFilter.addValueChangeListener(event -> refresh());
         priorityFilter.addValueChangeListener(event -> refresh());
@@ -64,18 +64,21 @@ public class MedicalPrescriptionView extends AbstractListView<MedicalPrescriptio
 
     @Override
     protected void addColumns(Grid<MedicalPrescription> grid) {
-        grid.addColumn(MedicalPrescription::getId).setHeader("Number").setWidth("5rem");
-        grid.addColumn(MedicalPrescription::getDescription).setHeader("Description").setFlexGrow(2);
-        grid.addColumn(this::patientName).setHeader("Patient");
-        grid.addColumn(this::doctorName).setHeader("Doctor");
-        grid.addColumn(p -> String.valueOf(p.getCreationDate()).substring(0, 16)).setHeader("Created");
-        grid.addColumn(p -> String.valueOf(p.getValidityDate()).substring(0, 16)).setHeader("Valid until");
-        grid.addColumn(p -> PrescriptionPriority.labelOf(p.getPriority())).setHeader("Priority").setWidth("7rem");
+        grid.addColumn(MedicalPrescription::getId).setHeader(I18n.tr("column.number")).setWidth("5rem");
+        grid.addColumn(MedicalPrescription::getDescription).setHeader(I18n.tr("column.description")).setFlexGrow(2);
+        grid.addColumn(this::patientName).setHeader(I18n.tr("column.patient"));
+        grid.addColumn(this::doctorName).setHeader(I18n.tr("column.doctor"));
+        grid.addColumn(p -> String.valueOf(p.getCreationDate()).substring(0, 16))
+                .setHeader(I18n.tr("column.created"));
+        grid.addColumn(p -> String.valueOf(p.getValidityDate()).substring(0, 16))
+                .setHeader(I18n.tr("column.validUntil"));
+        grid.addColumn(p -> PrescriptionDialog.caption(p.getPriority()))
+                .setHeader(I18n.tr("column.priority")).setWidth("9rem");
     }
 
     @Override
     protected String searchPlaceholder() {
-        return "Search by description…";
+        return I18n.tr("search.description");
     }
 
     @Override
@@ -113,7 +116,7 @@ public class MedicalPrescriptionView extends AbstractListView<MedicalPrescriptio
             new PrescriptionDialog(prescriptionDao, patients, doctors, this::refresh).edit(entity);
         } catch (Exception e) {
             com.vaadin.flow.component.notification.Notification.show(
-                    "Cannot open the form: " + String.valueOf(e.getMessage()).split("\n")[0]);
+                    I18n.tr("error.form") + " " + String.valueOf(e.getMessage()).split("\n")[0]);
         }
     }
 

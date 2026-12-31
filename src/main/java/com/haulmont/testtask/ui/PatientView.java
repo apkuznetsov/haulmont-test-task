@@ -17,22 +17,22 @@ public class PatientView extends AbstractListView<Patient> {
     private final PatientDao patientDao = PharmacyRepository.getInstance().getDao().getPatientDao();
 
     public PatientView() {
-        super("Patients");
+        super(I18n.tr("nav.patients"));
         refresh();
     }
 
     @Override
     protected void addColumns(Grid<Patient> grid) {
-        grid.addColumn(Patient::getId).setHeader("Number").setWidth("4.5rem");
-        grid.addColumn(Patient::getSurname).setHeader("Surname");
-        grid.addColumn(Patient::getForename).setHeader("Name");
-        grid.addColumn(Patient::getPatronymic).setHeader("Middle name");
-        grid.addColumn(Patient::getPhone).setHeader("Phone");
+        grid.addColumn(Patient::getId).setHeader(I18n.tr("column.number")).setWidth("4.5rem");
+        grid.addColumn(Patient::getSurname).setHeader(I18n.tr("column.surname"));
+        grid.addColumn(Patient::getForename).setHeader(I18n.tr("column.name"));
+        grid.addColumn(Patient::getPatronymic).setHeader(I18n.tr("column.middle"));
+        grid.addColumn(Patient::getPhone).setHeader(I18n.tr("column.phone"));
     }
 
     @Override
     protected String searchPlaceholder() {
-        return "Search by surname…";
+        return I18n.tr("search.surname");
     }
 
     @Override

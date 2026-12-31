@@ -31,9 +31,9 @@ public abstract class AbstractListView<T> extends VerticalLayout {
     /** Filter row: search field, extra filter controls and the action buttons. */
     protected final HorizontalLayout toolbar = new HorizontalLayout();
 
-    private final Button addButton = new Button("Add", VaadinIcon.PLUS.create());
-    private final Button editButton = new Button("Edit");
-    private final Button deleteButton = new Button("Delete");
+    private final Button addButton = new Button(I18n.tr("action.add"), VaadinIcon.PLUS.create());
+    private final Button editButton = new Button(I18n.tr("action.edit"));
+    private final Button deleteButton = new Button(I18n.tr("action.delete"));
 
     protected AbstractListView(String title) {
         setSizeFull();

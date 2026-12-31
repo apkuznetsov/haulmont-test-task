@@ -18,19 +18,19 @@ public class DoctorSpecializationView extends AbstractListView<DoctorSpecializat
             PharmacyRepository.getInstance().getDao().getDoctorSpecializationDao();
 
     public DoctorSpecializationView() {
-        super("Specializations");
+        super(I18n.tr("nav.specializations"));
         refresh();
     }
 
     @Override
     protected void addColumns(Grid<DoctorSpecialization> grid) {
-        grid.addColumn(DoctorSpecialization::getId).setHeader("Number").setWidth("5rem");
-        grid.addColumn(DoctorSpecialization::getName).setHeader("Name");
+        grid.addColumn(DoctorSpecialization::getId).setHeader(I18n.tr("column.number")).setWidth("5rem");
+        grid.addColumn(DoctorSpecialization::getName).setHeader(I18n.tr("column.name"));
     }
 
     @Override
     protected String searchPlaceholder() {
-        return "Search by name…";
+        return I18n.tr("search.name");
     }
 
     @Override

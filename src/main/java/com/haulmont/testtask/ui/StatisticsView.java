@@ -23,13 +23,13 @@ public class StatisticsView extends VerticalLayout {
     public StatisticsView() {
         setSizeFull();
         grid.setWidthFull();
-        grid.addColumn(DoctorMedicalPrescriptionsNumber::getId).setHeader("Doctor").setWidth("5rem");
-        grid.addColumn(DoctorMedicalPrescriptionsNumber::getSurname).setHeader("Surname");
-        grid.addColumn(DoctorMedicalPrescriptionsNumber::getForename).setHeader("Name");
-        grid.addColumn(DoctorMedicalPrescriptionsNumber::getPatronymic).setHeader("Middle name");
-        grid.addColumn(DoctorMedicalPrescriptionsNumber::getPrescriptionsNumber).setHeader("Prescriptions");
+        grid.addColumn(DoctorMedicalPrescriptionsNumber::getId).setHeader(I18n.tr("column.doctor")).setWidth("5rem");
+        grid.addColumn(DoctorMedicalPrescriptionsNumber::getSurname).setHeader(I18n.tr("column.surname"));
+        grid.addColumn(DoctorMedicalPrescriptionsNumber::getForename).setHeader(I18n.tr("column.name"));
+        grid.addColumn(DoctorMedicalPrescriptionsNumber::getPatronymic).setHeader(I18n.tr("column.middle"));
+        grid.addColumn(DoctorMedicalPrescriptionsNumber::getPrescriptionsNumber).setHeader(I18n.tr("column.prescriptions"));
 
-        add(new H2("Prescriptions per doctor"), grid);
+        add(new H2(I18n.tr("statistics.heading")), grid);
         refresh();
     }
 
@@ -38,7 +38,7 @@ public class StatisticsView extends VerticalLayout {
             List<DoctorMedicalPrescriptionsNumber> rows = doctorDao.getAllDoctorsMedicalPrescriptionsNumbers();
             grid.setItems(rows);
         } catch (Exception e) {
-            Notification.show("Cannot load statistics: " + String.valueOf(e.getMessage()).split("\n")[0]);
+            Notification.show(I18n.tr("error.statistics") + " " + String.valueOf(e.getMessage()).split("\n")[0]);
         }
     }
 }

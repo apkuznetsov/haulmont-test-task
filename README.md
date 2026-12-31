@@ -26,11 +26,11 @@ verbatim in [README-ru.md](README-ru.md) — modernized onto a current stack:
   </tr>
   <tr>
     <td><img src="docs/screenshots/statistics.png" alt="Statistics screen: prescriptions per doctor, zeros included" width="420"/></td>
-    <td></td>
+    <td><img src="docs/screenshots/patients-ru.png" alt="Patients screen after switching to Russian via the navbar control" width="420"/></td>
   </tr>
   <tr>
     <td><em>Statistics — prescriptions per doctor, doctors with zero included</em></td>
-    <td></td>
+    <td><em>The same patients screen after one click of the language switch — the UI ships full Russian labels</em></td>
   </tr>
 </table>
 
@@ -124,21 +124,24 @@ Two reasons to keep it public:
 2. **A refactoring round**: the `refactoring` branch (squashed into one commit) moves a 2020
    Vaadin 8 / Java 8 codebase forward. What changed:
    - **Vaadin 8 → Vaadin Flow 24** on Jakarta EE 10: `Navigator` views became `@Route` views,
-     `Window` editors became `Dialog` + `Binder`, the UI was re-labelled in English.
+     `Window` editors became `Dialog` + `Binder`; every label went through `I18NProvider`
+     property bundles, so the UI ships English by default with a one-click Russian switch.
    - **Injection-proof data layer**: the original DAOs concatenated user input into SQL
      (an apostrophe in a surname broke the app; a crafted value updated other rows). Everything
      now runs through `PreparedStatement`, with `try-with-resources` around every connection.
-   - **Tests where there were none**: 19 JUnit 6 tests against an in-memory HSQLDB — the schema,
+   - **Tests where there were none**: 23 JUnit 6 tests against an in-memory HSQLDB — the schema,
      CRUD of all 4 DAOs, FK/trigger protections, apostrophes and injection attempts, the
-     statistics query. A green build with zero executed tests is treated as a failure
+     statistics query, and message-bundle parity. A green build with zero executed tests is
+     treated as a failure
      (`scripts/check-tests.sh` gates the count).
    - **Fixed statistics**: the per-doctor join counted `doctor.id = medical_prescription.id`
      instead of `medical_prescription.doctor_id`; the corrected query and its regression test
      live together.
    - **Reproducible toolchain**: Maven wrapper, JDK 17/21 matrix in
      [`.github/workflows/ci.yml`](.github/workflows/ci.yml), `scripts/smoke.sh` as an
-     end-to-end gate. GitHub Actions runs build, tests, the test-count and style gates and the
-     smoke matrix on every PR — the status badge above reflects those runs.
+     end-to-end gate. GitHub Actions runs build, tests, the test-count and style gates, the smoke
+     matrix and a `-Pproduction` package (the WAR must carry the compiled frontend bundle) on
+     every PR — the status badge above reflects those runs.
    - **Deliberate pin**: Vaadin is fixed at **24.8.17**. In 24.9/24.10 `VaadinServlet.init`
      requires a commercial license and the app answers 503 without a key; 24.8 is the latest
      24.x line that runs unlicensed (verified by running both).
@@ -152,7 +155,7 @@ No Node.js for the dev-mode run — Vaadin 24.8 uses a precompiled dev bundle.
 git clone https://github.com/apkuznetsov/haulmont-test-task
 cd haulmont-test-task
 git checkout refactoring        # until the merge: GitHub's default branch is still Vaadin 8
-./mvnw -B -ntp clean verify     # build + 19 tests
+./mvnw -B -ntp clean verify     # build + 23 tests
 ./mvnw -B -ntp jetty:run        # then open http://localhost:8080/
 ```
 
@@ -239,8 +242,9 @@ src/main/java/com/haulmont/testtask/
 │   └── dialog/                    modal editors with Binder validation
 src/main/resources/com/haulmont/testtask/sql-scripts/
                                    DDL, seed data, reference queries (documentation-grade)
+src/main/resources/translations/ ui_en.properties, ui_ru.properties (every UI label)
 src/main/webapp/WEB-INF/web.xml    Jakarta EE 10 descriptor; registers the SHUTDOWN listener
-src/test/java/…/dao/               19 JUnit 6 tests on in-memory HSQLDB
+src/test/java/…                  23 JUnit 6 tests on in-memory HSQLDB (+ bundle parity)
 scripts/                           smoke.sh, check-tests.sh, check-style.sh, CheckDb, LoadSql
 .github/workflows/ci.yml           JDK 17 + 21 matrix, test-count and style gates, smoke job
 testdb.script, testdb.properties   the in-process HSQLDB database (fictional data)

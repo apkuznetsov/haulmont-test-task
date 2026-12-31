@@ -25,24 +25,24 @@ public class DoctorView extends AbstractListView<Doctor> {
             PharmacyRepository.getInstance().getDao().getDoctorSpecializationDao();
 
     public DoctorView() {
-        super("Doctors");
-        toolbar.add(new Button("Show statistics",
+        super(I18n.tr("nav.doctors"));
+        toolbar.add(new Button(I18n.tr("doctor.showStatistics"),
                 event -> getUI().ifPresent(ui -> ui.navigate(StatisticsView.class))));
         refresh();
     }
 
     @Override
     protected void addColumns(Grid<Doctor> grid) {
-        grid.addColumn(Doctor::getId).setHeader("Number").setWidth("5rem");
-        grid.addColumn(Doctor::getSurname).setHeader("Surname");
-        grid.addColumn(Doctor::getForename).setHeader("Name");
-        grid.addColumn(Doctor::getPatronymic).setHeader("Middle name");
-        grid.addColumn(this::specializationName).setHeader("Specialization");
+        grid.addColumn(Doctor::getId).setHeader(I18n.tr("column.number")).setWidth("5rem");
+        grid.addColumn(Doctor::getSurname).setHeader(I18n.tr("column.surname"));
+        grid.addColumn(Doctor::getForename).setHeader(I18n.tr("column.name"));
+        grid.addColumn(Doctor::getPatronymic).setHeader(I18n.tr("column.middle"));
+        grid.addColumn(this::specializationName).setHeader(I18n.tr("column.specialization"));
     }
 
     @Override
     protected String searchPlaceholder() {
-        return "Search by surname…";
+        return I18n.tr("search.surname");
     }
 
     @Override
@@ -71,7 +71,8 @@ public class DoctorView extends AbstractListView<Doctor> {
             List<DoctorSpecialization> specializations = specializationDao.getAllDoctorSpecializations();
             new DoctorDialog(doctorDao, specializations, this::refresh).edit(entity);
         } catch (Exception e) {
-            Notification.show("Cannot load specializations: " + String.valueOf(e.getMessage()).split("\n")[0]);
+            Notification.show(I18n.tr("error.specializations") + " "
+                    + String.valueOf(e.getMessage()).split("\n")[0]);
         }
     }
 

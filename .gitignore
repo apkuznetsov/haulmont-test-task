@@ -40,3 +40,5 @@ frontend/generated/
 src/main/frontend/generated/
 types.d.ts
 vite.generated.ts
+# precompiled production bundle (rebuild with: mvn -Pproduction package)
+src/main/bundles/

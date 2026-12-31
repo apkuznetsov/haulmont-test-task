@@ -12,9 +12,8 @@ import com.vaadin.flow.router.Route;
 public class IndexView extends VerticalLayout {
 
     public IndexView() {
-        add(new H1("Polyclinic prescriptions"),
-                new Paragraph("Patients, doctors, specializations and medical prescriptions, "
-                        + "stored in an embedded HSQLDB database."),
-                new Paragraph("Pick a section in the navigation bar above."));
+        add(new H1(I18n.tr("app.title")),
+                new Paragraph(I18n.tr("index.p1")),
+                new Paragraph(I18n.tr("index.p2")));
     }
 }

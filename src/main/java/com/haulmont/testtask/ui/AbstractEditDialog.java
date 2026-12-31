@@ -20,8 +20,8 @@ import com.vaadin.flow.data.binder.Binder;
  */
 public abstract class AbstractEditDialog<T> extends Dialog {
 
-    private final Button saveButton = new Button("OK");
-    private final Button cancelButton = new Button("Cancel");
+    private final Button saveButton = new Button(I18n.tr("dialog.ok"));
+    private final Button cancelButton = new Button(I18n.tr("dialog.cancel"));
 
     protected T entity;
     protected Binder<T> binder;
@@ -69,7 +69,7 @@ public abstract class AbstractEditDialog<T> extends Dialog {
             persist(entity);
             close();
         } catch (Exception e) {
-            Notification.show("Cannot save: " + firstLine(e.getMessage(), e),
+            Notification.show(I18n.tr("error.save") + " " + firstLine(e.getMessage(), e),
                     5000, Notification.Position.BOTTOM_START);
         }
     }
