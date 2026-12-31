@@ -1,4 +1,4 @@
-﻿insert into patient
+insert into patient
 (forename, patronymic, surname, phone)
 values ('Павел', 'Ипатиевич', 'Камкин', '8680602898');
 

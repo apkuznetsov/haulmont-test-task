@@ -1,4 +1,4 @@
-﻿insert into doctor (forename, patronymic, surname, specialization_id)
+insert into doctor (forename, patronymic, surname, specialization_id)
 values ('Матвей', 'Викентиевич', 'Якшибаев', 74);
 
 insert into doctor (forename, patronymic, surname, specialization_id)
