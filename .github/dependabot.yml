@@ -5,6 +5,15 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    ignore:
+      # Vaadin stays on the last unlicensed 24.8 line: 24.9/24.10 verify a commercial
+      # license in VaadinServlet.init (the app answers 503 without a key) and 25.x
+      # requires the Java 21 baseline (see README.md, "Deliberate pin").
+      # 24.8.x patches remain eligible.
+      - dependency-name: "com.vaadin:*"
+        versions: [">= 24.9"]
+      - dependency-name: "vaadin.version"
+        versions: [">= 24.9"]
 
   - package-ecosystem: github-actions
     directory: "/"

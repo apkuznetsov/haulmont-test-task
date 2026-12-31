@@ -103,7 +103,7 @@ Two reasons to keep it public:
    - **Injection-proof data layer**: the original DAOs concatenated user input into SQL
      (an apostrophe in a surname broke the app; a crafted value updated other rows). Everything
      now runs through `PreparedStatement`, with `try-with-resources` around every connection.
-   - **Tests where there were none**: 19 JUnit 5 tests against an in-memory HSQLDB — the schema,
+   - **Tests where there were none**: 19 JUnit 6 tests against an in-memory HSQLDB — the schema,
      CRUD of all 4 DAOs, FK/trigger protections, apostrophes and injection attempts, the
      statistics query. A green build with zero executed tests is treated as a failure
      (`scripts/check-tests.sh` gates the count).
@@ -215,7 +215,7 @@ src/main/java/com/haulmont/testtask/
 src/main/resources/com/haulmont/testtask/sql-scripts/
                                    DDL, seed data, reference queries (documentation-grade)
 src/main/webapp/WEB-INF/web.xml    Jakarta EE 10 descriptor; registers the SHUTDOWN listener
-src/test/java/…/dao/               19 JUnit 5 tests on in-memory HSQLDB
+src/test/java/…/dao/               19 JUnit 6 tests on in-memory HSQLDB
 scripts/                           smoke.sh, check-tests.sh, check-style.sh, CheckDb, LoadSql
 .github/workflows/ci.yml           JDK 17 + 21 matrix, test-count and style gates, smoke job
 testdb.script, testdb.properties   the in-process HSQLDB database (fictional data)
